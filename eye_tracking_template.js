@@ -2,7 +2,7 @@
  * Eye_Tracking_Template *
  ******************************/
 
-import { core, data, sound, util, visual, hardware } from './lib/psychojs-2026.2.4.js';
+import { core, data, sound, util, visual, hardware } from './psychojs-2026.2.4.js';
 const { PsychoJS } = core;
 const { TrialHandler, MultiStairHandler } = data;
 const { Scheduler } = util;
@@ -28,7 +28,7 @@ let PILOTING = util.getUrlParameters().has('__pilotToken');
   if (/pavlovia\.org$/.test(window.location.hostname)) { return; }
   const localCopies = {
     'https://pavlovia.org/assets/default/default.png': 'default.png',
-    'https://cdnjs.cloudflare.com/ajax/libs/seedrandom/3.0.1/seedrandom.min.js': 'vendor/seedrandom.min.js'
+    'https://cdnjs.cloudflare.com/ajax/libs/seedrandom/3.0.1/seedrandom.min.js': 'seedrandom.min.js'
   };
   const proto = core.ServerManager.prototype;
   const original = proto.prepareResources;
@@ -212,7 +212,7 @@ async function experimentInit() {
   // Download the webgazer library and re-download seedrandom.js (since webgazer
   // overrides it with a version that conflicts with PsychoJS)
   psychoJS.serverManager.prepareResources([
-    { name: 'webgazer.js', path: 'js/webgazer-2.0.1.tp.js' },
+    { name: 'webgazer.js', path: webgazer-2.0.1.tp.js' },
     { name: 'seedrandom.js', path: 'https://cdnjs.cloudflare.com/ajax/libs/seedrandom/3.0.1/seedrandom.min.js' }
   ]);
   // Initialize x and y arrays; we use these to calculate running averages of 
